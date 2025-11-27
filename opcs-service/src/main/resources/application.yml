@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: opcs-service
+  jpa:
+    hibernate:
+      ddl-auto: none
+      dialect: org.hibernate.dialect.Oracle12cDialect
+    open-in-view: true
+  datasource:
+    url: jdbc:oracle:thin:@//122.200.2.47:1521/HRCS9UAT
+    username: WPUSER
+    password: wpuser2024
+    driver-class-name: oracle.jdbc.OracleDriver
+server:
+  port: 8080

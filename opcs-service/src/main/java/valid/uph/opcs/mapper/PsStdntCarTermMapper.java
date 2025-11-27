@@ -1,0 +1,123 @@
+package valid.uph.opcs.mapper;
+
+import org.mapstruct.BeanMapping;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.MappingConstants;
+import org.mapstruct.MappingTarget;
+import org.mapstruct.NullValuePropertyMappingStrategy;
+import valid.uph.opcs.entity.PsStdntCarTerm;
+import valid.uph.opcs.model.dto.PsStdntCarTermDto;
+import valid.uph.opcs.model.request.StdntCarTermRequest;
+
+/**
+ * The interface PsStdntCarTerm mapper.
+ */
+@Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
+public interface PsStdntCarTermMapper {
+
+    PsStdntCarTermDto toDto(PsStdntCarTerm entity);
+
+    PsStdntCarTerm toEntity(StdntCarTermRequest request);
+
+    @Mapping(target = "emplid", source = "request.emplid")
+    @Mapping(target = "acadCareer", source = "request.acadCareer")
+    @Mapping(target = "institution", source = "request.institution")
+    @Mapping(target = "strm", source = "request.strm")
+    @Mapping(target = "regCardDate", source = "request.regCardDate")
+    @Mapping(target = "withdrawCode", source = "request.withdrawCode")
+    @Mapping(target = "withdrawReason", source = "request.withdrawReason")
+    @Mapping(target = "withdrawDate", source = "request.withdrawDate")
+    @Mapping(target = "lastDateAttended", source = "request.lastDateAttended")
+    @Mapping(target = "stdntCarNbr", source = "request.stdntCarNbr")
+    @Mapping(target = "acadProgPrimary", source = "request.acadProgPrimary")
+    @Mapping(target = "acadLoadAppr", source = "request.acadLoadAppr")
+    @Mapping(target = "academicLoad", source = "request.academicLoad")
+    @Mapping(target = "faLoad", source = "request.faLoad")
+    @Mapping(target = "acadLevelProj", source = "request.acadLevelProj")
+    @Mapping(target = "acadLevelBot", source = "request.acadLevelBot")
+    @Mapping(target = "acadLevelEot", source = "request.acadLevelEot")
+    @Mapping(target = "nsldsLoanYear", source = "request.nsldsLoanYear")
+    @Mapping(target = "ovrdAcadLvlProj", source = "request.ovrdAcadLvlProj")
+    @Mapping(target = "ovrdAcadLvlAll", source = "request.ovrdAcadLvlAll")
+    @Mapping(target = "eligToEnroll", source = "request.eligToEnroll")
+    @Mapping(target = "ovrdMaxUnits", source = "request.ovrdMaxUnits")
+    @Mapping(target = "maxTotalUnit", source = "request.maxTotalUnit")
+    @Mapping(target = "maxNogpaUnit", source = "request.maxNogpaUnit")
+    @Mapping(target = "maxAuditUnit", source = "request.maxAuditUnit")
+    @Mapping(target = "maxWaitUnit", source = "request.maxWaitUnit")
+    @Mapping(target = "minTotalUnit", source = "request.minTotalUnit")
+    @Mapping(target = "ovrdBillUnits", source = "request.ovrdBillUnits")
+    @Mapping(target = "projBillUnt", source = "request.projBillUnt")
+    @Mapping(target = "untTakenPrgrss", source = "request.untTakenPrgrss")
+    @Mapping(target = "untPassdPrgrss", source = "request.untPassdPrgrss")
+    @Mapping(target = "untTakenGpa", source = "request.untTakenGpa")
+    @Mapping(target = "untPassdGpa", source = "request.untPassdGpa")
+    @Mapping(target = "untTakenNogpa", source = "request.untTakenNogpa")
+    @Mapping(target = "untPassdNogpa", source = "request.untPassdNogpa")
+    @Mapping(target = "untInprogGpa", source = "request.untInprogGpa")
+    @Mapping(target = "untInprogNogpa", source = "request.untInprogNogpa")
+    @Mapping(target = "gradePoints", source = "request.gradePoints")
+    @Mapping(target = "untAudit", source = "request.untAudit")
+    @Mapping(target = "untTrnsfr", source = "request.untTrnsfr")
+    @Mapping(target = "trfTakenGpa", source = "request.trfTakenGpa")
+    @Mapping(target = "trfTakenNogpa", source = "request.trfTakenNogpa")
+    @Mapping(target = "trfPassedGpa", source = "request.trfPassedGpa")
+    @Mapping(target = "trfPassedNogpa", source = "request.trfPassedNogpa")
+    @Mapping(target = "trfGradePoints", source = "request.trfGradePoints")
+    @Mapping(target = "untTestCredit", source = "request.untTestCredit")
+    @Mapping(target = "untOther", source = "request.untOther")
+    @Mapping(target = "untTakenFa", source = "request.untTakenFa")
+    @Mapping(target = "untPassdFa", source = "request.untPassdFa")
+    @Mapping(target = "untTakenFaGpa", source = "request.untTakenFaGpa")
+    @Mapping(target = "gradePointsFa", source = "request.gradePointsFa")
+    @Mapping(target = "untTermTot", source = "request.untTermTot")
+    @Mapping(target = "resetCumStats", source = "request.resetCumStats")
+    @Mapping(target = "totTakenPrgrss", source = "request.totTakenPrgrss")
+    @Mapping(target = "totPassdPrgrss", source = "request.totPassdPrgrss")
+    @Mapping(target = "totTakenGpa", source = "request.totTakenGpa")
+    @Mapping(target = "totPassdGpa", source = "request.totPassdGpa")
+    @Mapping(target = "totTakenNogpa", source = "request.totTakenNogpa")
+    @Mapping(target = "totPassdNogpa", source = "request.totPassdNogpa")
+    @Mapping(target = "totInprogGpa", source = "request.totInprogGpa")
+    @Mapping(target = "totInprogNogpa", source = "request.totInprogNogpa")
+    @Mapping(target = "totAudit", source = "request.totAudit")
+    @Mapping(target = "totTrnsfr", source = "request.totTrnsfr")
+    @Mapping(target = "totTestCredit", source = "request.totTestCredit")
+    @Mapping(target = "totOther", source = "request.totOther")
+    @Mapping(target = "totCumulative", source = "request.totCumulative")
+    @Mapping(target = "totGradePoints", source = "request.totGradePoints")
+    @Mapping(target = "totTakenFa", source = "request.totTakenFa")
+    @Mapping(target = "totPassdFa", source = "request.totPassdFa")
+    @Mapping(target = "totTakenFaGpa", source = "request.totTakenFaGpa")
+    @Mapping(target = "totGrdPointsFa", source = "request.totGrdPointsFa")
+    @Mapping(target = "formOfStudy", source = "request.formOfStudy")
+    @Mapping(target = "termType", source = "request.termType")
+    @Mapping(target = "classRankNbr", source = "request.classRankNbr")
+    @Mapping(target = "classRankTot", source = "request.classRankTot")
+    @Mapping(target = "selGroup", source = "request.selGroup")
+    @Mapping(target = "tuitCalcReq", source = "request.tuitCalcReq")
+    @Mapping(target = "tuitCalcDttm", source = "request.tuitCalcDttm")
+    @Mapping(target = "faStatsCalcReq", source = "request.faStatsCalcReq")
+    @Mapping(target = "faStatsCalcDttm", source = "request.faStatsCalcDttm")
+    @Mapping(target = "faEligibility", source = "request.faEligibility")
+    @Mapping(target = "billingCareer", source = "request.billingCareer")
+    @Mapping(target = "unitMultiplier", source = "request.unitMultiplier")
+    @Mapping(target = "acadYear", source = "request.acadYear")
+    @Mapping(target = "acadGroupAdvis", source = "request.acadGroupAdvis")
+    @Mapping(target = "curResidentTerms", source = "request.curResidentTerms")
+    @Mapping(target = "trfResidentTerms", source = "request.trfResidentTerms")
+    @Mapping(target = "cumResidentTerms", source = "request.cumResidentTerms")
+    @Mapping(target = "acadPlan", source = "request.acadPlan")
+    @Mapping(target = "acadPlanName", source = "request.acadPlanName")
+    @Mapping(target = "transmitDate", source = "request.transmitDate")
+    @Mapping(target = "transmitStatus", source = "request.transmitStatus")
+    @Mapping(target = "fiscalYear", source = "request.fiscalYear")
+    @Mapping(target = "lastUpdtDttm", source = "request.lastUpdtDttm")
+    @Mapping(target = "userId", source = "request.userId")
+    @Mapping(target = "updateReason", source = "request.updateReason")
+    @Mapping(target = "updateType", source = "request.updateType")
+    @Mapping(target = "terminalCourse", source = "request.terminalCourse")
+    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    void toUpdate(@MappingTarget PsStdntCarTerm entity, StdntCarTermRequest request);
+}

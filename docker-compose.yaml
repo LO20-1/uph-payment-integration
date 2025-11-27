@@ -1,0 +1,9 @@
+version: '3.9'
+services:
+  payment-service:
+    image: uph-payment-integration-payment-service
+    ports:
+      - "8080:8080"
+    environment:
+      - OPCS_URL=http://opcs-service:8080
+      - PAYMENT_URL=http://payment-service:8080

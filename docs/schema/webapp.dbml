@@ -1,0 +1,52 @@
+Project uph_admin_webapp {
+    database_type: 'mssql'
+    Note: '''
+    This is the database schema for the webapp. This schema is generated using dbml.
+    '''
+}
+
+Table master_bank {
+    id uuid [pk, increment]
+    bank_id char
+    short_name varchar
+    full_name varchar
+    provider varchar
+    rekening_no varchar
+    begin_effective_date date
+    end_effective_date date
+}
+
+Table master_area {
+    id uuid [pk, increment]
+    area_code varchar
+    area_name varchar
+    begin_effective_date date
+    end_effective_date date
+}
+
+Table matrix_area {
+    id uuid [pk, increment]
+    ca_id char
+    area_code varchar
+    acad_prog char
+    sofi_code char
+    begin_effective_date date
+    end_effective_date date
+}
+
+Table quota_pmb {
+    id uuid [pk, increment]
+    area char
+    strm varchar
+    acad_prog varchar
+    begin_quota int
+    current_quota int
+    last_status_date date
+}
+
+Table block_epayment {
+    id uuid [pk, increment]
+    student_id char
+    block_start_date date
+    block_end_Date date
+}
